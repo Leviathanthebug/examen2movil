@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "ProductosApp",
+    "slug": "ProductosApp",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "com.tuapp.productosapp"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Permitir acceso a la cámara para fotografiar productos.",
+          "microphonePermission": false,
+          "photosPermission": "Permitir acceso a fotos para seleccionar imagen del producto."
+        }
+      ]
+    ]
+  }
+}
