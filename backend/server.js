@@ -17,10 +17,17 @@ const storage = multer.diskStorage({
 });
 const upload = multer({ storage });
 
+console.log('Configuración DB:', {
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME
+});
+
 const db = mysql.createConnection({
   host:     process.env.DB_HOST     || 'localhost',
   user:     process.env.DB_USER     || 'root',
-  password: process.env.DB_PASSWORD || '',
+  password: process.env.DB_PASSWORD || 'basededatos',
   database: process.env.DB_NAME     || 'productos_db',
 });
 
@@ -69,5 +76,5 @@ app.delete('/items/:id', (req, res) => {
   });
 });
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 8081;
 app.listen(PORT, () => console.log(`Servidor en puerto ${PORT}`));

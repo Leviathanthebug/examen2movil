@@ -12,6 +12,7 @@ import { RootStackParamList } from './types';
 const Stack = createStackNavigator<RootStackParamList>();
 
 export default function App(): React.JSX.Element {
+
   return (
     <GestureHandlerRootView style={styles.root}>
       <NavigationContainer>

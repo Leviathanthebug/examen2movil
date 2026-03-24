@@ -71,28 +71,15 @@ export default function DetalleProductoScreen({ route, navigation }: Props): Rea
     }
   };
 
-  const confirmarEliminar = (): void => {
-    Alert.alert(
-      'Eliminar producto',
-      `¿Estás seguro de eliminar "${producto?.nombre}"?`,
-      [
-        { text: 'Cancelar', style: 'cancel' },
-        {
-          text: 'Eliminar',
-          style: 'destructive',
-          onPress: async () => {
-            try {
-              await axios.delete(`${API_URL}/items/${id}`, { timeout: 8000 });
-              Alert.alert(' Eliminado', 'El producto fue eliminado correctamente.', [
-                { text: 'OK', onPress: () => navigation.navigate('ListaProductos') },
-              ]);
-            } catch {
-              Alert.alert('Error', 'No se pudo eliminar el producto.');
-            }
-          },
-        },
-      ]
-    );
+  const confirmarEliminar = async (): Promise<void> => {
+    console.log('Intentando eliminar producto con ID:', id);
+    
+    try {
+      await axios.delete(`${API_URL}/items/${id}`, { timeout: 8000 });
+      navigation.navigate('ListaProductos')
+    } catch {
+      Alert.alert('Error', 'No se pudo eliminar el producto.');
+    }
   };
 
   if (loading) {
